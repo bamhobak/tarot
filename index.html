@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   밤호박 타로 (Tarot Reading)
-  @version v1.3.04
+  @version v1.3.06
   질문을 떠올리고 카드를 뽑으면 정/역방향까지 풀이해 주는 타로 앱.
   78장 전체 덱을 펼쳐 고르고, 확정 전에 카드를 미리 보고 정/역방향까지 정할 수 있습니다.
   카드 그림: Rider-Waite-Smith(1909) 원화 — 퍼블릭 도메인 (img/ 폴더)
@@ -512,7 +512,7 @@
     </svg>
   </div>
   <h1>밤호박 타로</h1>
-  <p class="tagline">라이더-웨이트 78장으로 읽는 지금의 나</p>
+  <p class="tagline" id="tagline">고요한 밤, 카드가 마음의 길을 비춥니다</p>
   <div class="rule" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 0 Q6.6 5.4 12 6 Q6.6 6.6 6 12 Q5.4 6.6 0 6 Q5.4 5.4 6 0Z" fill="currentColor"/></svg></div>
   <button class="help-btn" id="helpBtn" aria-label="타로 보는 법">?</button>
 </header>
@@ -604,7 +604,7 @@
     <p style="color:#cfc4b0;">타로는 정해진 미래가 아니라 <b>지금의 나에게 던지는 질문</b>이에요. 재미로 보시고, 마음에 남는 문장만 가져가세요.</p>
     <p style="color:#8a81a0;font-size:12px;">카드 그림은 1909년 <b>라이더-웨이트</b> 원화(퍼블릭 도메인)를 씁니다.</p>
     <button class="close" id="closeHelp">확인</button>
-    <div style="text-align:center;font-size:11px;color:#6f6787;margin-top:10px;">v1.3.04</div>
+    <div style="text-align:center;font-size:11px;color:#6f6787;margin-top:10px;">v1.3.06</div>
   </div>
 </div>
 
@@ -1510,6 +1510,38 @@ window.addEventListener('keydown', e=>{
     helpOverlay.classList.remove('show');
   }
 });
+
+/* ───────── 제목 아래 한 줄 — 열 때마다 랜덤 (바로 전에 본 문구는 피함) ───────── */
+const TAGLINES = [
+  '고요한 밤, 카드가 마음의 길을 비춥니다',
+  '달이 뜨는 밤, 카드가 이야기를 건넵니다',
+  '별이 내려앉은 자리에서 오늘의 나를 읽어요',
+  '밤하늘에 묻고, 카드에게 듣는 시간',
+  '마음이 머문 카드에 답이 숨어 있어요',
+  '달빛 한 줌, 오늘의 운을 비춰 봅니다',
+  '별들이 속삭이는 밤, 카드를 펼쳐요',
+  '손끝이 고른 카드는 마음을 닮았어요',
+  '오늘 밤, 별이 당신 편에 서 있어요',
+  '조용히 숨을 고르고, 한 장을 골라요',
+  '달이 차고 기울듯, 마음도 흘러갑니다',
+  '카드 위로 오늘의 별자리가 떠올라요',
+  '당신의 질문을 밤하늘이 듣고 있어요',
+  '어둠이 깊을수록 별은 더 밝게 빛나요',
+  '잠시 멈춰, 마음의 소리에 귀 기울여요',
+  '운명은 정해진 길이 아니라 펼쳐질 이야기',
+  '오늘의 달이 건네는 작은 귀띔',
+  '별빛을 따라가면 마음이 보여요',
+  '한 장의 카드, 한 줄기 빛',
+  '고요한 밤의 서재에 오신 걸 환영해요'
+];
+(function pickTagline(){
+  let last = -1;
+  try{ last = parseInt(localStorage.getItem('tarotTag'), 10); }catch(e){}
+  let i;
+  do{ i = Math.floor(Math.random() * TAGLINES.length); }while(TAGLINES.length > 1 && i === last);
+  $('tagline').textContent = TAGLINES[i];
+  try{ localStorage.setItem('tarotTag', String(i)); }catch(e){}
+})();
 
 /* ───────── 시작 ───────── */
 buildTopics();
